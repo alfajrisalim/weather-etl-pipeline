@@ -1,5 +1,9 @@
-from extract import extract_weather
-from load import load_weather
+import logging
+from extract.weather_api import extract_weather
+from load.postgres import load_weather
+from logs.logger import setup_logging
+
+setup_logging()
 
 cities = [
      ("Jakarta", -6.2, 106.8),
@@ -11,10 +15,10 @@ cities = [
     
 for kota, lat, lon in cities:
     try:
-        print(f"Mengambil data dari {kota}")
+        logging.info(f"Mengambil data dari {kota}")
         weather = extract_weather(lat, lon)
         load_weather(weather)
-        print(f"{kota} Berhasil disimpan...\n")
+        logging.info(f"{kota} Berhasil disimpan...\n")
     except Exception as e:
-        print(f"{kota} Gagal disimpan..\n")
-        print(e)
+        logging.info(f"{kota} Gagal disimpan..\n")
+        logging.info(e)
