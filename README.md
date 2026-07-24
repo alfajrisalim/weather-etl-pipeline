@@ -1,122 +1,127 @@
 # 🌤 Weather ETL Pipeline
 
-A simple ETL (Extract, Transform, Load) pipeline built with Python that extracts real-time weather data from the Open-Meteo API and stores it into a PostgreSQL database.
+## 📌 Overview
+
+This project is an end-to-end ETL pipeline built using Python, PostgreSQL, Docker, and Apache Airflow.
+
+The pipeline automatically extracts weather data from the Open-Meteo API, validates the data, prevents duplicate records, and loads it into PostgreSQL. Apache Airflow schedules the pipeline to run automatically every hour.
 
 ---
 
-## 📌 Project Overview
+## 🚀 Features
 
-This project demonstrates the basic workflow of a Data Engineering pipeline:
-
-1. Extract weather data from the Open-Meteo API.
-2. Transform the JSON response into a structured Python dictionary.
-3. Load the processed data into a PostgreSQL database.
-4. Record execution logs for monitoring and debugging.
-
-This project was created to practice fundamental Data Engineering concepts such as ETL, API integration, modular programming, logging, configuration management, and PostgreSQL.
+- Extract weather data from Open-Meteo API
+- Data validation
+- Logging
+- PostgreSQL integration
+- Dockerized application
+- Apache Airflow scheduling
+- Retry mechanism
+- Duplicate prevention using PostgreSQL UNIQUE Constraint
+- Automatic hourly execution
 
 ---
 
 ## 🛠 Tech Stack
 
-- Python 3
+- Python
 - PostgreSQL
-- Requests
-- psycopg2-binary
-- Logging
-- Git & GitHub
+- Docker
+- Apache Airflow
+- Open-Meteo API
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-weather-etl/
+Initial Weather ETL Project
 │
-├── config/
-│   ├── __init__.py
-│   └── config.py
+├── airflow/
+│   └── dags/
+│       └── weather_etl_pipeline.py
 │
 ├── extract/
-│   ├── __init__.py
-│   └── weather_api.py
-│
 ├── load/
-│   ├── __init__.py
-│   └── postgres.py
-│
 ├── logs/
-│   └── etl.log
+├── sql/
+├── utils/
 │
-├── .env
-├── .env.example
-├── .gitignore
-├── logger.py
+├── config.py
 ├── main.py
+├── Dockerfile
+├── docker-compose.yml
 ├── requirements.txt
 └── README.md
 ```
 
 ---
 
-## ⚙️ Features
+## 🔄 ETL Workflow
 
-- Extract weather data from Open-Meteo API
-- Store weather data into PostgreSQL
-- Modular project structure
-- Error handling using try-except
-- Logging for monitoring
-- Environment configuration
+```
+Open-Meteo API
+        │
+        ▼
+Extract Data
+        │
+        ▼
+Validate Data
+        │
+        ▼
+Duplicate Check
+        │
+        ▼
+Load to PostgreSQL
+        ▲
+        │
+Apache Airflow Scheduler
+```
 
 ---
 
-## 🚀 How to Run
+## ▶ How to Run
 
-Clone the repository
+Start PostgreSQL
 
 ```bash
-git clone <repository-url>
+docker compose up -d
 ```
 
-Install dependencies
+Start Airflow
 
 ```bash
-pip install -r requirements.txt
+docker compose -f docker-compose-airflow.yml up -d
 ```
 
-Configure your `.env` file.
+Open Airflow
 
-Run the project
-
-```bash
-python main.py
 ```
-
----
-
-## 📊 Sample Log
-
-```text
-2026-07-21 INFO Mengambil data dari Jakarta
-2026-07-21 INFO Jakarta berhasil disimpan
+http://localhost:8080
 ```
 
 ---
 
-## 🎯 Future Improvements
+## 📊 Database
 
-- Docker
-- Apache Airflow
-- Unit Testing
-- CI/CD
-- Cloud Deployment (AWS)
+Database
+
+```
+weather_db
+```
+
+Table
+
+```
+weather
+```
 
 ---
 
-## 👤 Author
+## 📈 Future Improvements
 
-**Alfajri Salim**
-
-Master's Student in Informatics
-
-Aspiring Data Engineer
+- Weather Forecast Pipeline
+- Multiple Weather APIs
+- Data Warehouse Integration
+- dbt Transformation
+- Dashboard Visualization

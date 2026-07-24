@@ -2,6 +2,7 @@ import logging
 from extract.weather_api import extract_weather
 from load.postgres import load_weather
 from logs.logger import setup_logging
+from utils.validator import validate_weather
 
 setup_logging()
 
@@ -16,9 +17,17 @@ cities = [
 for kota, lat, lon in cities:
     try:
         logging.info(f"Mengambil data dari {kota}")
+
         weather = extract_weather(lat, lon)
+
+        validate_weather(weather)
+
         load_weather(weather)
-        logging.info(f"{kota} Berhasil disimpan...\n")
+
+        logging.info(f"{kota} berhasil disimpan")
+
     except Exception as e:
-        logging.info(f"{kota} Gagal disimpan..\n")
-        logging.info(e)
+
+        logging.exception(e)
+
+        raise

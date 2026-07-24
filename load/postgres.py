@@ -12,8 +12,14 @@ def load_weather(weather):
 
     cur = conn.cursor()
     sql = """
-    INSERT INTO weather (latitude, longitude, elevation, temperature, time)
-    VALUES (%s,%s,%s,%s,%s)"""
+    INSERT INTO weather
+    (latitude, longitude, elevation, temperature, time)
+
+    VALUES (%s,%s,%s,%s,%s)
+
+    ON CONFLICT (latitude, longitude, time)
+    DO NOTHING
+    """
     cur.execute(sql,( 
                 weather["latitude"],
                 weather["longitude"],
